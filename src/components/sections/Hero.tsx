@@ -5,13 +5,14 @@ import { useEffect, useState } from 'react'
 import { SNAPSHOTS_READY } from '@/lib/content'
 import { HeroView, ModelView } from '../three'
 import { Arrow, Logo } from '../ui'
+import { withBase } from '@/lib/paths'
 
 const NAV = [
-  { label: 'Labs', href: '/labs' },
-  { label: 'Assessment', href: '/#rubric' },
-  { label: 'AI Coach', href: '/#ai' },
-  { label: 'Pricing', href: '/#pricing' },
-  { label: 'Watch a lab', href: '/#video' },
+  { label: 'Labs', href: withBase('/labs/') },
+  { label: 'Assessment', href: withBase('/#rubric') },
+  { label: 'AI Coach', href: withBase('/#ai') },
+  { label: 'Pricing', href: withBase('/#pricing') },
+  { label: 'Watch a lab', href: withBase('/#video') },
 ]
 
 /** Sticks to the top; turns into a frosted bar once the page has scrolled. */
@@ -67,7 +68,7 @@ export function Nav() {
           <a href="https://mmaxr.pages.dev" className="ghost-pill hidden sm:inline-flex">
             Open the lab
           </a>
-          <a href="/#pricing" className="ghost-pill">
+          <a href={withBase('/#pricing')} className="ghost-pill">
             Book a pilot
           </a>
         </div>
@@ -87,7 +88,7 @@ const TABS = [
 function Snapshot({ src, children }: { src: string; children: React.ReactNode }) {
   if (!SNAPSHOTS_READY.has(src)) return <>{children}</>
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" className="h-full w-full object-cover object-top" />
+  return <img src={withBase(src)} alt="" className="h-full w-full object-cover object-top" />
 }
 
 function LabMock() {
@@ -349,7 +350,7 @@ export function Hero() {
         <div className="mt-6 pb-16 text-[14px]">
           <p className="text-white/60">
             Everything a science class needs ·{' '}
-            <a href="/labs" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+            <a href={withBase('/labs/')} className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
               see all labs
             </a>
           </p>

@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'motion/react'
+import { withBase } from '@/lib/paths'
 
 export function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
@@ -26,7 +27,7 @@ export function Arrow({ className = '' }: { className?: string }) {
 
 export function Logo() {
   return (
-    <a href="/" className="flex items-center gap-2 text-white" aria-label="MMAXR home">
+    <a href={withBase('/')} className="flex items-center gap-2 text-white" aria-label="MMAXR home">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
         <defs>
           <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">

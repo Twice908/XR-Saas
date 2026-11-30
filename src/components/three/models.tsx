@@ -4,10 +4,11 @@ import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { withBase } from '@/lib/paths'
 
 /** A lab model from /public/models, centred and scaled so its longest side is `size`. */
 export function LabModel({ name, size = 2 }: { name: string; size?: number }) {
-  const { scene } = useGLTF(`/models/${name}.glb`, false, true)
+  const { scene } = useGLTF(withBase(`/models/${name}.glb`), false, true)
   const { object, scale, offset } = useMemo(() => {
     const object = scene.clone(true)
     object.traverse((o) => {

@@ -5,12 +5,13 @@ import { useState } from 'react'
 import { FLOW, PLANS } from '@/lib/content'
 import { ModelView } from '../three'
 import { Arrow, Heading, Logo, Reveal } from '../ui'
+import { withBase } from '@/lib/paths'
 
 /**
  * A full walkthrough of one lab. Drop the file at /public/video/optics-walkthrough.mp4 (and a poster at
  * /public/video/optics-poster.jpg); until then the player shows a placeholder.
  */
-const VIDEO_SRC = '/video/optics-walkthrough.mp4'
+const VIDEO_SRC = withBase('/video/optics-walkthrough.mp4')
 const CHAPTERS = FLOW.map((f, i) => ({ ...f, at: ['0:00', '1:40', '3:05', '4:30', '6:10', '7:20', '9:05'][i] }))
 
 export function Video() {
@@ -34,7 +35,7 @@ export function Video() {
           <Reveal>
             <div className="product-window relative aspect-video overflow-hidden">
               {playing && !missing ? (
-                <video src={VIDEO_SRC} poster="/video/optics-poster.jpg" controls autoPlay className="h-full w-full bg-black object-cover" onError={() => setMissing(true)} />
+                <video src={VIDEO_SRC} poster={withBase('/video/optics-poster.jpg')} controls autoPlay className="h-full w-full bg-black object-cover" onError={() => setMissing(true)} />
               ) : (
                 <>
                   <ModelView model="proc:mirror" className="!absolute inset-0" distance={5.4} />
@@ -232,7 +233,7 @@ export function Pricing() {
 }
 
 const FOOTER_LINKS = [
-  { head: 'Product', links: [['Labs', '/labs'], ['Rubric engine', '/#rubric'], ['AI coach', '/#ai'], ['Points & rings', '/#points'], ['Pricing', '/#pricing']] },
+  { head: 'Product', links: [['Labs', '/labs/'], ['Rubric engine', '/#rubric'], ['AI coach', '/#ai'], ['Points & rings', '/#points'], ['Pricing', '/#pricing']] },
   { head: 'For', links: [['Schools', '/#pricing'], ['Tuition academies', '/#pricing'], ['Teachers', '/#rubric'], ['Parents', '/#points']] },
   { head: 'Try it', links: [['Open the lab', 'https://mmaxr.pages.dev'], ['Watch a lab', '/#video'], ['Book a pilot', '#contact']] },
 ]
@@ -273,7 +274,7 @@ export function Cta() {
             <ul className="mt-4 space-y-2.5 text-[14px]">
               {c.links.map(([label, href]) => (
                 <li key={label}>
-                  <a href={href} className="text-white/70 transition-colors hover:text-white">
+                  <a href={withBase(href)} className="text-white/70 transition-colors hover:text-white">
                     {label}
                   </a>
                 </li>
