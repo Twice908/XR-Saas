@@ -232,9 +232,9 @@ export function Pricing() {
 }
 
 const FOOTER_LINKS = [
-  { head: 'Product', links: [['Labs', '#labs'], ['Rubric engine', '#rubric'], ['AI coach', '#ai'], ['Points & rings', '#points'], ['Pricing', '#pricing']] },
-  { head: 'For', links: [['Schools', '#pricing'], ['Tuition academies', '#pricing'], ['Teachers', '#rubric'], ['Parents', '#points']] },
-  { head: 'Try it', links: [['Open the lab', 'https://mmaxr.pages.dev'], ['Watch a lab', '#video'], ['Book a pilot', '#contact']] },
+  { head: 'Product', links: [['Labs', '/labs'], ['Rubric engine', '/#rubric'], ['AI coach', '/#ai'], ['Points & rings', '/#points'], ['Pricing', '/#pricing']] },
+  { head: 'For', links: [['Schools', '/#pricing'], ['Tuition academies', '/#pricing'], ['Teachers', '/#rubric'], ['Parents', '/#points']] },
+  { head: 'Try it', links: [['Open the lab', 'https://mmaxr.pages.dev'], ['Watch a lab', '/#video'], ['Book a pilot', '#contact']] },
 ]
 
 /** Closing call to action over a glowing horizon, then the site map. */

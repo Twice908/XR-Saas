@@ -23,7 +23,7 @@ export function Labs() {
   const labs = LABS.filter((l) => filter === 'All' || l.subject === filter)
   const live = LABS.filter((l) => l.status !== 'soon').length
   return (
-    <section id="labs" className="bg-paper py-[120px] text-ink-2 sm:py-[160px]">
+    <section id="labs" className="bg-paper pb-[120px] pt-[72px] text-ink-2 sm:pb-[160px] sm:pt-[96px]">
       <div className="mx-auto max-w-[1216px] px-5">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <Heading title={<>{live} labs, live today</>} lede="Physics, Chemistry and Biology for Class 6 and above. Each one is a full lesson of 6 to 100 minutes, with its own coach, narration and rubric." />

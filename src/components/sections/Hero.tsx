@@ -1,22 +1,34 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { SNAPSHOTS_READY } from '@/lib/content'
 import { HeroView, ModelView } from '../three'
 import { Arrow, Logo } from '../ui'
 
 const NAV = [
-  { label: 'Labs', href: '#labs' },
-  { label: 'Assessment', href: '#rubric' },
-  { label: 'AI Coach', href: '#ai' },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Watch a lab', href: '#video' },
+  { label: 'Labs', href: '/labs' },
+  { label: 'Assessment', href: '/#rubric' },
+  { label: 'AI Coach', href: '/#ai' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Watch a lab', href: '/#video' },
 ]
 
+/** Sticks to the top; turns into a frosted bar once the page has scrolled. */
 export function Nav() {
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
-    <header className="absolute inset-x-0 top-0 z-40">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+        scrolled ? 'border-b border-white/[0.06] bg-[#090a0c]/75 backdrop-blur-xl' : 'border-b border-transparent'
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-[1216px] items-center justify-between px-5">
         <div className="flex items-center gap-14">
           <Logo />
@@ -32,7 +44,7 @@ export function Nav() {
           <a href="https://mmaxr.pages.dev" className="ghost-pill hidden sm:inline-flex">
             Open the lab
           </a>
-          <a href="#pricing" className="ghost-pill">
+          <a href="/#pricing" className="ghost-pill">
             Book a pilot
           </a>
         </div>
@@ -189,44 +201,44 @@ const MOCKS: Record<(typeof TABS)[number]['id'], () => React.ReactNode> = {
  */
 function GhostPieces() {
   return (
-    <div className="absolute inset-0 text-[13px] text-white">
+    <div className="absolute inset-0 text-[12px] text-white">
       {/* the grid the pieces sit on */}
-      <div className="absolute left-[34%] right-[2%] top-[18%] bottom-[8%] bg-[linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)] bg-[size:160px_160px] [mask-image:radial-gradient(70%_60%_at_50%_45%,#000,transparent)]" />
-      <div className="absolute left-[38%] top-[34%] w-[300px] rounded-xl border border-white/60 p-4">
+      <div className="absolute left-[56%] right-[2%] top-[14%] bottom-[6%] bg-[linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)] bg-[size:140px_140px] [mask-image:radial-gradient(70%_60%_at_50%_45%,#000,transparent)]" />
+      <div className="absolute left-[67%] top-[24%] w-[240px] rounded-xl border border-white/60 p-3.5">
         <p>Prediction gate · Concave mirror</p>
-        <p className="mt-3 flex gap-2">
-          <span className="rounded-full border border-white/60 px-2 py-0.5 text-[11px]">Medium</span>
-          <span className="rounded-full border border-white/60 px-2 py-0.5 text-[11px]">Optics</span>
+        <p className="mt-2.5 flex gap-2">
+          <span className="rounded-full border border-white/60 px-2 py-0.5 text-[10px]">Medium</span>
+          <span className="rounded-full border border-white/60 px-2 py-0.5 text-[10px]">Optics</span>
         </p>
-        <p className="mt-3 text-[12px]">◔ 50% · confidence 3 / 5</p>
+        <p className="mt-2.5 text-[11px]">◔ 50% · confidence 3 / 5</p>
       </div>
-      <div className="absolute left-[38%] top-[56%] w-[300px] space-y-2">
+      <div className="absolute left-[67%] top-[50%] w-[240px] space-y-1.5">
         {['Observe the image', 'Anomaly trial', 'Explain-back'].map((t) => (
-          <p key={t} className="rounded-lg border border-white/60 px-4 py-2.5">
+          <p key={t} className="rounded-lg border border-white/60 px-3 py-2">
             ☐ {t}
           </p>
         ))}
       </div>
-      <div className="absolute right-[8%] top-[30%] text-center">
+      <div className="absolute right-[4%] top-[18%] text-center max-xl:hidden">
         <div className="flex justify-center -space-x-3">
           {['AK', 'DS', 'MR', '+8'].map((a) => (
-            <span key={a} className="grid h-12 w-12 place-items-center rounded-full border-2 border-white/70 bg-white/20 text-[12px] font-semibold">
+            <span key={a} className="grid h-10 w-10 place-items-center rounded-full border-2 border-white/70 bg-white/20 text-[11px] font-semibold">
               {a}
             </span>
           ))}
         </div>
-        <p className="mt-3 text-[12px]">🎧 Class 8B · live in VR</p>
+        <p className="mt-2 text-[11px]">🎧 Class 8B · live in VR</p>
       </div>
-      <div className="absolute right-[10%] top-[60%] flex gap-1 rounded-lg border border-white/60 p-1.5">
-        {['Predict', 'Act', 'Observe', 'Revise', 'Explain'].map((t) => (
-          <span key={t} className="rounded-md border border-white/40 px-2.5 py-1 text-[12px]">
+      <div className="absolute right-[4%] top-[74%] flex gap-1 rounded-lg border border-white/60 p-1 max-xl:hidden">
+        {['Predict', 'Act', 'Observe', 'Explain'].map((t) => (
+          <span key={t} className="rounded-md border border-white/40 px-2 py-0.5 text-[11px]">
             {t}
           </span>
         ))}
       </div>
-      <div className="absolute left-[56%] top-[12%] rounded-xl border border-white/60 px-4 py-3 max-lg:hidden">
-        <p className="text-[11px]">Sound &amp; Waves</p>
-        <p className="mt-1 text-[22px] font-semibold tracking-tight">72 Hz</p>
+      <div className="absolute left-[66%] top-[80%] rounded-xl border border-white/60 px-3.5 py-2.5">
+        <p className="text-[10px]">Sound &amp; Waves</p>
+        <p className="mt-0.5 text-[18px] font-semibold tracking-tight">72 Hz</p>
       </div>
     </div>
   )
@@ -234,7 +246,7 @@ function GhostPieces() {
 
 function GhostUi() {
   return (
-    <div className="pointer-events-none absolute inset-0 max-md:hidden" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_right,transparent_50%,#000_64%)] max-lg:hidden" aria-hidden="true">
       <div className="absolute inset-0 opacity-[0.05]">
         <GhostPieces />
       </div>
@@ -257,7 +269,7 @@ export function Hero() {
       }}>
       <GhostUi />
       <HeroView className="!absolute inset-0 !h-full" />
-      <div className="relative mx-auto max-w-[1216px] px-5 pt-[110px] sm:pt-[130px]">
+      <div className="relative mx-auto max-w-[1216px] px-5 pt-[96px] sm:pt-[112px]">
         <motion.h1
           className="display gradient-title max-w-[720px] text-[52px] sm:text-[72px] lg:text-[84px]"
           initial={{ opacity: 0, y: 24 }}
@@ -283,7 +295,7 @@ export function Hero() {
           </a>
           <span className="mono-label text-white/50">WebXR · Meta Quest · Laptop · Chromebook</span>
         </motion.div>
-        <div className="h-[180px] sm:h-[230px]" />
+        <div className="h-[90px] sm:h-[110px]" />
       </div>
       </div>
 
@@ -312,7 +324,12 @@ export function Hero() {
           </div>
         </div>
         <div className="mt-6 pb-16 text-[14px]">
-          <p className="text-white/60">Everything a science class needs:</p>
+          <p className="text-white/60">
+            Everything a science class needs ·{' '}
+            <a href="/labs" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              see all labs
+            </a>
+          </p>
           <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-medium text-white">
             {['16 immersive labs', 'Rubric engine', 'AI coach', 'Teacher evidence', 'Learning rings', 'Card packs', 'QR logins'].map((s, i) => (
               <span key={s} className="flex items-center gap-3">
