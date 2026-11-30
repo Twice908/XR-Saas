@@ -50,12 +50,12 @@ export function Labs() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35 }}
-                className="bento group h-[380px]"
+                className="bento group h-[230px] sm:h-[380px]"
                 style={{ ['--lx' as string]: '50%', ['--ly' as string]: '0%', ['--lc' as string]: LIGHT[lab.subject] }}
               >
                 <div className="light transition-opacity duration-500 group-hover:opacity-100 sm:opacity-70" />
                 <div className="grain" />
-                <ModelView model={lab.model} className="!absolute inset-x-0 top-2 !h-[210px]" size={1.9} distance={3.3} />
+                <ModelView model={lab.model} className="!absolute inset-x-0 top-2 !h-[110px] sm:!h-[210px]" size={1.9} distance={3.3} />
                 <div className="absolute left-5 right-5 top-5 flex items-center justify-between">
                   <span className="mono-label text-white/50">{lab.subject}</span>
                   {lab.status === 'soon' ? (

@@ -218,7 +218,7 @@ export function Points() {
             <div className="bento h-full" style={{ ['--lx' as string]: '50%', ['--ly' as string]: '0%', ['--lc' as string]: 'rgba(176,108,255,0.5)' }}>
               <div className="light" />
               <ModelView model="proc:ionic" className="!absolute inset-x-0 top-6 !h-[150px]" distance={3} />
-              <div className="relative p-7 pt-[180px]">
+              <div className="relative p-7 pt-[60px] sm:pt-[180px]">
                 <p className="mono-label text-white/50">Science card packs</p>
                 <div className="mt-4 space-y-2">
                   {RARITY.map((r) => (

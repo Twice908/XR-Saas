@@ -65,10 +65,13 @@ export function Nav() {
           </nav>
         </div>
         <div className="flex items-center gap-3">
-          <a href="https://mmaxr.pages.dev" className="ghost-pill hidden sm:inline-flex">
-            Open the lab
-          </a>
-          <a href={withBase('/#pricing')} className="ghost-pill">
+          {/* the wrapper hides it on phones; .ghost-pill's own display would override a utility on the link */}
+          <span className="hidden sm:inline-flex">
+            <a href="https://mmaxr.pages.dev" className="ghost-pill">
+              Open the lab
+            </a>
+          </span>
+          <a href={withBase('/#pricing')} className="ghost-pill whitespace-nowrap">
             Book a pilot
           </a>
         </div>

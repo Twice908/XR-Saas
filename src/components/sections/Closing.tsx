@@ -118,7 +118,7 @@ export function Audience() {
                     ))}
                   </ul>
                 </div>
-                <div className="relative h-[200px] sm:h-auto">
+                <div className="relative hidden h-[200px] sm:block sm:h-auto">
                   <ModelView model={c.model} className="!absolute inset-0" size={1.8} />
                 </div>
               </div>

@@ -80,7 +80,7 @@ export function Together() {
 
           <Reveal>
             <div className="rounded-[20px] bg-white/70 p-2.5 shadow-[0_0_0_1px_rgba(255,255,255,0.9),0_0_60px_rgba(130,180,255,0.45),0_30px_80px_rgba(80,110,170,0.25)] backdrop-blur">
-              <div className="relative aspect-[16/9.4] overflow-hidden rounded-[18px] bg-[radial-gradient(80%_80%_at_40%_40%,#2c3a7a,#121633_60%,#0b0d18)] max-sm:aspect-[4/5]">
+              <div className="relative aspect-[16/9.4] overflow-hidden rounded-[18px] bg-[radial-gradient(80%_80%_at_40%_40%,#2c3a7a,#121633_60%,#0b0d18)] max-sm:aspect-[5/4]">
                 <ModelView model="oscilloscope" className="!absolute inset-y-0 left-0 !w-[78%] max-sm:!w-full" size={2.1} distance={3.4} />
                 <div className="absolute left-6 top-5 text-white">
                   <p className="font-[family-name:var(--font-display)] text-[18px] sm:text-[20px]">Sound &amp; Waves · Class 9A</p>

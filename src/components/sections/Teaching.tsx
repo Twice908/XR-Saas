@@ -8,7 +8,7 @@ import { Heading, Reveal } from '../ui'
 function Bento({ title, text, light, className = '', children }: { title: string; text: string; light: { x: string; y: string; c: string }; className?: string; children?: React.ReactNode }) {
   return (
     <Reveal className={className}>
-      <div className="bento h-full min-h-[440px] lg:min-h-[500px]" style={{ ['--lx' as string]: light.x, ['--ly' as string]: light.y, ['--lc' as string]: light.c }}>
+      <div className="bento h-full min-h-[230px] sm:min-h-[440px] lg:min-h-[500px]" style={{ ['--lx' as string]: light.x, ['--ly' as string]: light.y, ['--lc' as string]: light.c }}>
         <div className="light" />
         <div className="grain" />
         <div className="absolute inset-0">{children}</div>
