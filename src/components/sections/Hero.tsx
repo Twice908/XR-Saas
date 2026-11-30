@@ -19,7 +19,7 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [shown, setShown] = useState(true)
   useEffect(() => {
-    // Scrolling up hides the bar, scrolling down brings it back. Small jitters (under 6px) are ignored so the
+    // Scrolling down hides the bar, scrolling up brings it back. Small jitters (under 6px) are ignored so the
     // bar never flickers, and it is always shown at the very top of the page.
     let last = window.scrollY
     let frame = 0
@@ -30,7 +30,7 @@ export function Nav() {
       if (y <= 24) {
         setShown(true)
       } else if (Math.abs(y - last) >= 6) {
-        setShown(y > last)
+        setShown(y < last)
       } else return
       last = y
     }
