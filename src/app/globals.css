@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+
+/* Palette measured from the reference: near-black hero, #F6F6F6 light bands, #111 dark band. */
+@theme {
+  --color-ink: #090a0c;
+  --color-ink-2: #0b0d10;
+  --color-coal: #111111;
+  --color-card: #0b0b0b;
+  --color-paper: #f6f6f6;
+  --color-mist: #d1d1d1;
+  --color-haze: #e5e5e7;
+  --color-lilac: #d5d8f6;
+  --color-ember: #5a250a;
+  --color-beam: #6b7cff;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  background: var(--color-ink);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--color-ink);
+  color: var(--color-haze);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Big display headings: tight tracking like the reference (72px / 600 / -0.04em). */
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+.gradient-title {
+  background-image: linear-gradient(to right bottom, #ffffff 30%, #d5d8f6 80%, #fdf7fe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The glowing "See in action" pill. */
+.glow-pill {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 40px;
+  padding: 0 2rem;
+  min-width: 240px;
+  border-radius: 9999px;
+  background: #d1d1d1;
+  color: #5a250a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255, 170, 129, 0.35), 0 0 22px rgba(255, 140, 80, 0.45);
+  transition: box-shadow 0.4s ease;
+}
+.glow-pill::before,
+.glow-pill::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: -1;
+  pointer-events: none;
+  transition: left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.glow-pill::before {
+  left: 62%;
+  width: 121px;
+  height: 121px;
+  background: radial-gradient(50% 50% at 50% 50%, #fffff5 3.5%, #ffaa81 26.5%, #ffda9f 37.5%, rgba(255, 170, 129, 0.5) 49%, rgba(210, 106, 58, 0) 92.5%);
+}
+.glow-pill::after {
+  left: 40%;
+  width: 204px;
+  height: 103px;
+  filter: blur(5px);
+  background: radial-gradient(43.3% 44.23% at 50% 49.51%, #fffff7 29%, #fffacd 48.5%, #f4d2bf 60.71%, rgba(214, 211, 210, 0) 100%);
+  opacity: 0.85;
+}
+.glow-pill:hover::before {
+  left: 8%;
+}
+.glow-pill:hover::after {
+  left: -10%;
+}
+.glow-pill:hover {
+  box-shadow: 0 0 0 1px rgba(255, 170, 129, 0.5), 0 0 40px rgba(255, 140, 80, 0.6);
+}
+
+.ghost-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 1rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #fff;
+  transition: border-color 0.2s, background 0.2s;
+}
+.ghost-pill:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Dark bento cards on the light band, lit from inside like the reference. */
+.bento {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0b0b0b;
+  color: #e5e5e7;
+}
+.bento .light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 55% at var(--lx, 50%) var(--ly, 0%), var(--lc, rgba(255, 130, 60, 0.55)), transparent 70%);
+}
+.bento .grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+  background-size: 6px 6px;
+  mask-image: radial-gradient(70% 60% at var(--lx, 50%) var(--ly, 0%), #000, transparent);
+}
+
+/* The product window under the beam, with its lit top edge. */
+.product-window {
+  position: relative;
+  border-radius: 14px;
+  background: #0b0d10;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -1px 0 0 rgba(255, 255, 255, 0.9), 0 -6px 30px -4px rgba(140, 150, 255, 0.7), 0 -30px 120px -20px rgba(107, 124, 255, 0.55), 0 40px 120px rgba(0, 0, 0, 0.6);
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* A drei <View> needs its tracking div to have a size; the canvas paints over it. */
+.view-slot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
