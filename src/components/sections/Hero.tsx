@@ -19,45 +19,36 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [shown, setShown] = useState(true)
   useEffect(() => {
-    let idle = 0
-    // Comes back on any scroll movement, slips away once the page has been still for a moment.
-    // Always shown at the very top, while the pointer is over it, and when the pointer nears the top edge.
-    let hovering = false
-    const hideLater = () => {
-      window.clearTimeout(idle)
-      idle = window.setTimeout(() => {
-        if (window.scrollY > 24 && !hovering) setShown(false)
-      }, 1400)
+    // Scrolling up hides the bar, scrolling down brings it back. Small jitters (under 6px) are ignored so the
+    // bar never flickers, and it is always shown at the very top of the page.
+    let last = window.scrollY
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      setScrolled(y > 24)
+      if (y <= 24) {
+        setShown(true)
+      } else if (Math.abs(y - last) >= 6) {
+        setShown(y > last)
+      } else return
+      last = y
     }
     const onScroll = () => {
-      const top = window.scrollY <= 24
-      setScrolled(!top)
-      setShown(true)
-      if (!top) hideLater()
+      if (!frame) frame = window.requestAnimationFrame(update)
     }
-    const onMove = (e: PointerEvent) => {
-      if (e.clientY < 72) {
-        hovering = true
-        setShown(true)
-        window.clearTimeout(idle)
-      } else if (hovering) {
-        hovering = false
-        hideLater()
-      }
-    }
-    onScroll()
+    update()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('pointermove', onMove, { passive: true })
     return () => {
-      window.clearTimeout(idle)
+      window.cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('pointermove', onMove)
     }
   }, [])
   return (
     <header
       onFocusCapture={() => setShown(true)}
-      className={`fixed inset-x-0 top-0 z-40 transition-[transform,opacity,background-color,border-color] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+      style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
+      className={`fixed inset-x-0 top-0 z-40 transition-[transform,opacity,background-color,border-color] duration-700 will-change-transform ${
         shown ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-full opacity-0'
       } ${scrolled ? 'border-b border-white/[0.06] bg-[#090a0c]/75 backdrop-blur-xl' : 'border-b border-transparent'}`}
     >
