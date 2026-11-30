@@ -17,17 +17,49 @@ const NAV = [
 /** Sticks to the top; turns into a frosted bar once the page has scrolled. */
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
+  const [shown, setShown] = useState(true)
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    let idle = 0
+    // Comes back on any scroll movement, slips away once the page has been still for a moment.
+    // Always shown at the very top, while the pointer is over it, and when the pointer nears the top edge.
+    let hovering = false
+    const hideLater = () => {
+      window.clearTimeout(idle)
+      idle = window.setTimeout(() => {
+        if (window.scrollY > 24 && !hovering) setShown(false)
+      }, 1400)
+    }
+    const onScroll = () => {
+      const top = window.scrollY <= 24
+      setScrolled(!top)
+      setShown(true)
+      if (!top) hideLater()
+    }
+    const onMove = (e: PointerEvent) => {
+      if (e.clientY < 72) {
+        hovering = true
+        setShown(true)
+        window.clearTimeout(idle)
+      } else if (hovering) {
+        hovering = false
+        hideLater()
+      }
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => {
+      window.clearTimeout(idle)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('pointermove', onMove)
+    }
   }, [])
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-300 ${
-        scrolled ? 'border-b border-white/[0.06] bg-[#090a0c]/75 backdrop-blur-xl' : 'border-b border-transparent'
-      }`}
+      onFocusCapture={() => setShown(true)}
+      className={`fixed inset-x-0 top-0 z-40 transition-[transform,opacity,background-color,border-color] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+        shown ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-full opacity-0'
+      } ${scrolled ? 'border-b border-white/[0.06] bg-[#090a0c]/75 backdrop-blur-xl' : 'border-b border-transparent'}`}
     >
       <div className="mx-auto flex h-16 max-w-[1216px] items-center justify-between px-5">
         <div className="flex items-center gap-14">
