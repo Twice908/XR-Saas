@@ -28,6 +28,18 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  /* A pitch page, not a document: no accidental text selection while presenting. */
+  -webkit-user-select: none;
+  user-select: none;
+}
+img,
+a {
+  -webkit-user-drag: none;
+}
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
 }
 
 /* Big display headings: tight tracking like the reference (72px / 600 / -0.04em). */

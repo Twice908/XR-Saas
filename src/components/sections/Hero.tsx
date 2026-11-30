@@ -183,12 +183,79 @@ const MOCKS: Record<(typeof TABS)[number]['id'], () => React.ReactNode> = {
   universe: () => <UniverseMock />,
 }
 
+/**
+ * Faint lab interface drifting behind the beam. It is barely there until the pointer passes over it, when a
+ * soft spotlight brings the nearest pieces up, like the reference's hero.
+ */
+function GhostPieces() {
+  return (
+    <div className="absolute inset-0 text-[13px] text-white">
+      {/* the grid the pieces sit on */}
+      <div className="absolute left-[34%] right-[2%] top-[18%] bottom-[8%] bg-[linear-gradient(rgba(255,255,255,0.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.5)_1px,transparent_1px)] bg-[size:160px_160px] [mask-image:radial-gradient(70%_60%_at_50%_45%,#000,transparent)]" />
+      <div className="absolute left-[38%] top-[34%] w-[300px] rounded-xl border border-white/60 p-4">
+        <p>Prediction gate · Concave mirror</p>
+        <p className="mt-3 flex gap-2">
+          <span className="rounded-full border border-white/60 px-2 py-0.5 text-[11px]">Medium</span>
+          <span className="rounded-full border border-white/60 px-2 py-0.5 text-[11px]">Optics</span>
+        </p>
+        <p className="mt-3 text-[12px]">◔ 50% · confidence 3 / 5</p>
+      </div>
+      <div className="absolute left-[38%] top-[56%] w-[300px] space-y-2">
+        {['Observe the image', 'Anomaly trial', 'Explain-back'].map((t) => (
+          <p key={t} className="rounded-lg border border-white/60 px-4 py-2.5">
+            ☐ {t}
+          </p>
+        ))}
+      </div>
+      <div className="absolute right-[8%] top-[30%] text-center">
+        <div className="flex justify-center -space-x-3">
+          {['AK', 'DS', 'MR', '+8'].map((a) => (
+            <span key={a} className="grid h-12 w-12 place-items-center rounded-full border-2 border-white/70 bg-white/20 text-[12px] font-semibold">
+              {a}
+            </span>
+          ))}
+        </div>
+        <p className="mt-3 text-[12px]">🎧 Class 8B · live in VR</p>
+      </div>
+      <div className="absolute right-[10%] top-[60%] flex gap-1 rounded-lg border border-white/60 p-1.5">
+        {['Predict', 'Act', 'Observe', 'Revise', 'Explain'].map((t) => (
+          <span key={t} className="rounded-md border border-white/40 px-2.5 py-1 text-[12px]">
+            {t}
+          </span>
+        ))}
+      </div>
+      <div className="absolute left-[56%] top-[12%] rounded-xl border border-white/60 px-4 py-3 max-lg:hidden">
+        <p className="text-[11px]">Sound &amp; Waves</p>
+        <p className="mt-1 text-[22px] font-semibold tracking-tight">72 Hz</p>
+      </div>
+    </div>
+  )
+}
+
+function GhostUi() {
+  return (
+    <div className="pointer-events-none absolute inset-0 max-md:hidden" aria-hidden="true">
+      <div className="absolute inset-0 opacity-[0.05]">
+        <GhostPieces />
+      </div>
+      <div className="absolute inset-0 opacity-50 [mask-image:radial-gradient(240px_circle_at_var(--mx,-999px)_var(--my,-999px),#000,transparent_75%)]">
+        <GhostPieces />
+      </div>
+    </div>
+  )
+}
+
 export function Hero() {
   const [tab, setTab] = useState<(typeof TABS)[number]['id']>('student')
   const active = TABS.find((t) => t.id === tab)!
   return (
     <section id="top" className="relative overflow-hidden bg-ink pt-16">
-      <div className="relative">
+      <div className="relative" onPointerMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`)
+        e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`)
+      }}>
+      <GhostUi />
       <HeroView className="!absolute inset-0 !h-full" />
       <div className="relative mx-auto max-w-[1216px] px-5 pt-[110px] sm:pt-[130px]">
         <motion.h1

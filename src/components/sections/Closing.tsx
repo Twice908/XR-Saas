@@ -3,7 +3,7 @@
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { FLOW, PLANS } from '@/lib/content'
-import { HeroView, ModelView } from '../three'
+import { ModelView } from '../three'
 import { Arrow, Heading, Logo, Reveal } from '../ui'
 
 /**
@@ -231,20 +231,27 @@ export function Pricing() {
   )
 }
 
+const FOOTER_LINKS = [
+  { head: 'Product', links: [['Labs', '#labs'], ['Rubric engine', '#rubric'], ['AI coach', '#ai'], ['Points & rings', '#points'], ['Pricing', '#pricing']] },
+  { head: 'For', links: [['Schools', '#pricing'], ['Tuition academies', '#pricing'], ['Teachers', '#rubric'], ['Parents', '#points']] },
+  { head: 'Try it', links: [['Open the lab', 'https://mmaxr.pages.dev'], ['Watch a lab', '#video'], ['Book a pilot', '#contact']] },
+]
+
+/** Closing call to action over a glowing horizon, then the site map. */
 export function Cta() {
   return (
     <footer id="contact" className="relative overflow-hidden bg-ink">
       <div className="relative">
-        <HeroView className="!absolute inset-0 !h-full opacity-80" />
-        <div className="relative mx-auto max-w-[1216px] px-5 py-[160px] sm:py-[200px]">
-          <div className="max-w-[520px]">
-            <h2 className="display gradient-title text-[56px] sm:text-[80px]">
-              Bring the lab
-              <br />
-              to your class
-            </h2>
-            <p className="mt-5 text-[17px] text-haze/80">Start with a free 30-day pilot for one class. We set everything up and train your teachers.</p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+        {/* a planet's edge rising out of the dark */}
+        <div className="pointer-events-none absolute left-1/2 top-[74%] h-[1400px] w-[2200px] -translate-x-1/2 rounded-[50%] bg-ink shadow-[0_-2px_0_0_rgba(255,255,255,0.85),0_-10px_40px_-4px_rgba(150,160,255,0.9),0_-60px_160px_-20px_rgba(107,124,255,0.7),0_-160px_300px_-60px_rgba(176,108,255,0.45)]" />
+        <div className="pointer-events-none absolute left-1/2 top-[74%] h-[260px] w-[900px] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(255,255,255,0.55),rgba(150,160,255,0.25)_35%,transparent_70%)] blur-xl" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.18)_1px,transparent_1px)] bg-[size:6px_6px] opacity-20 [mask-image:radial-gradient(60%_50%_at_50%_55%,#000,transparent)]" />
+        <div className="relative mx-auto max-w-[1216px] px-5 pb-[260px] pt-[140px] text-center sm:pb-[300px] sm:pt-[170px]">
+          <Reveal>
+            <p className="mono-label text-white/50">Free 30-day pilot · one class</p>
+            <h2 className="display gradient-title mx-auto mt-5 max-w-[880px] text-[56px] sm:text-[96px]">Bring the lab to your class</h2>
+            <p className="mx-auto mt-6 max-w-[520px] text-[18px] text-haze/80">We set everything up, train your teachers and hand you a rubric report for every student. You decide after a month.</p>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
               <a href="mailto:hello@mmaxr.in?subject=MMAXR%20pilot" className="glow-pill">
                 Book a pilot <Arrow />
               </a>
@@ -252,13 +259,32 @@ export function Cta() {
                 Try a lab now
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
-      <div className="mx-auto flex max-w-[1216px] flex-wrap items-center justify-between gap-6 border-t border-white/5 px-5 py-8 text-[13px] text-white/40">
-        <Logo />
-        <span>Immersive science labs · Class 6 and above</span>
-        <span>© {new Date().getFullYear()} MMAXR</span>
+      <div className="relative mx-auto grid max-w-[1216px] grid-cols-2 gap-10 border-t border-white/[0.07] px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-1">
+          <Logo />
+          <p className="mt-4 max-w-[280px] text-[14px] leading-[1.5] text-white/45">Immersive science labs for Class 6 and above, in VR headsets and any web browser.</p>
+        </div>
+        {FOOTER_LINKS.map((c) => (
+          <div key={c.head}>
+            <p className="mono-label text-white/35">{c.head}</p>
+            <ul className="mt-4 space-y-2.5 text-[14px]">
+              {c.links.map(([label, href]) => (
+                <li key={label}>
+                  <a href={href} className="text-white/70 transition-colors hover:text-white">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div className="mx-auto flex max-w-[1216px] flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] px-5 py-6 text-[12px] text-white/35">
+        <span>© {new Date().getFullYear()} MMAXR. All rights reserved.</span>
+        <span>Made for classrooms in India</span>
       </div>
     </footer>
   )

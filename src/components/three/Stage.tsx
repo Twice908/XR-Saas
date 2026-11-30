@@ -1,6 +1,6 @@
 'use client'
 
-import { Environment, Float, Lightformer, PerspectiveCamera, Sparkles, View } from '@react-three/drei'
+import { Environment, Float, Lightformer, PerspectiveCamera, View } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
@@ -81,47 +81,28 @@ export function ModelView({ model, className = '', size = 2.1, distance = 3.4, w
   )
 }
 
-/** Models orbiting the beam, pushed around a little by the pointer. */
-function Orbiters({ items }: { items: { model: string; position: [number, number, number]; size: number; speed: number }[] }) {
-  const root = useRef<THREE.Group>(null)
-  useFrame(() => {
-    if (!root.current) return
-    root.current.rotation.y = THREE.MathUtils.lerp(root.current.rotation.y, pointer.x * 0.12, 0.04)
-    root.current.position.y = THREE.MathUtils.lerp(root.current.position.y, -pointer.y * 0.15, 0.04)
-  })
-  return (
-    <group ref={root}>
-      {items.map((it) => (
-        <Float key={it.model} speed={it.speed} rotationIntensity={0.6} floatIntensity={1.2} position={it.position}>
-          <Spin speed={0.25 + it.speed * 0.08}>
-            <LabVisual model={it.model} size={it.size} />
-          </Spin>
-        </Float>
-      ))}
-    </group>
-  )
-}
+/** Pointer position inside the hero, as 0-1 UV with y up, for the shader. */
+const heroMouse = { x: -1, y: -1 }
 
-/** The hero: falling light, smoke, sparks and lab equipment drifting in it. */
+/** The hero: falling light, sparks and smoke. Nothing else competes with the headline. */
 export function HeroView({ className = '' }: { className?: string }) {
+  const track = useRef<HTMLDivElement>(null!)
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      const r = track.current?.getBoundingClientRect()
+      if (!r) return
+      heroMouse.x = (e.clientX - r.left) / r.width
+      heroMouse.y = 1 - (e.clientY - r.top) / r.height
+    }
+    window.addEventListener('pointermove', move)
+    return () => window.removeEventListener('pointermove', move)
+  }, [])
   return (
-    <View className={`view-slot ${className}`}>
-      <PerspectiveCamera makeDefault position={[0, 0, 9]} fov={38} />
-      <Beam x={0.62} />
-      <StudioLights warm="#ff9a5c" cool="#7d8bff" />
-      <pointLight position={[1.6, 3, 1]} intensity={60} color="#b8c1ff" distance={9} />
-      <Sparkles count={140} scale={[5, 7, 3]} position={[1.6, 0.5, 0]} size={2.2} speed={0.35} color="#c9d0ff" opacity={0.8} />
-      <Suspense fallback={null}>
-        <Orbiters
-          items={[
-            { model: 'dna', position: [3.9, 1.3, -0.5], size: 2.2, speed: 1.2 },
-            { model: 'erlenmeyer_flask', position: [0.75, -0.7, 1.6], size: 0.9, speed: 1.6 },
-            { model: 'horseshoe-magnet', position: [5.0, -1.5, 0.2], size: 1.0, speed: 1.4 },
-            { model: 'proc:atom', position: [2.5, 2.7, -1.6], size: 1, speed: 1.1 },
-            { model: 'newtons-cradle', position: [2.5, -2.0, 1.2], size: 1.0, speed: 1.8 },
-          ]}
-        />
-      </Suspense>
-    </View>
+    <div ref={track} className={`view-slot ${className}`}>
+      <View className="view-slot">
+        <PerspectiveCamera makeDefault position={[0, 0, 9]} fov={38} />
+        <Beam x={0.62} mouse={heroMouse} />
+      </View>
+    </div>
   )
 }

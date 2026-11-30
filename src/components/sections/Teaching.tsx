@@ -8,7 +8,7 @@ import { Heading, Reveal } from '../ui'
 function Bento({ title, text, light, className = '', children }: { title: string; text: string; light: { x: string; y: string; c: string }; className?: string; children?: React.ReactNode }) {
   return (
     <Reveal className={className}>
-      <div className="bento h-full min-h-[340px]" style={{ ['--lx' as string]: light.x, ['--ly' as string]: light.y, ['--lc' as string]: light.c }}>
+      <div className="bento h-full min-h-[440px] lg:min-h-[500px]" style={{ ['--lx' as string]: light.x, ['--ly' as string]: light.y, ['--lc' as string]: light.c }}>
         <div className="light" />
         <div className="grain" />
         <div className="absolute inset-0">{children}</div>
@@ -36,16 +36,18 @@ export function Teaching() {
         />
         <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-[1fr_1.5fr]">
           <Bento title="Hands on, in VR" text="Pick up a magnet, tilt a mirror, light a burner. Meta Quest headsets run every lab in full 3D, at the student's own scale." light={{ x: '50%', y: '0%', c: 'rgba(255,130,60,0.6)' }}>
-            <ModelView model="bunsen-burner" className="!absolute inset-x-0 top-0 !h-[72%]" size={1.9} />
+            <ModelView model="bunsen-burner" className="!absolute inset-x-0 top-0 !h-[74%]" size={1.9} />
           </Bento>
           <Bento title="Same lab, in the browser" text="No headset? The same labs run in Chrome on a school laptop or Chromebook. One login, one record, any device." light={{ x: '70%', y: '10%', c: 'rgba(107,124,255,0.6)' }}>
-            <ModelView model="human-skull" className="!absolute inset-x-0 top-0 !h-[72%]" size={2.2} cool="#8e9bff" />
+            <ModelView model="human-skull" className="!absolute inset-x-0 top-0 !h-[74%]" size={2.2} cool="#8e9bff" />
           </Bento>
-          <Bento title="Labs that are unsafe or impossible" text="Ride inside the lungs, pause a ripple tank, drop a feather in a vacuum. The experiment a school can never stock." light={{ x: '30%', y: '0%', c: 'rgba(176,108,255,0.55)' }} className="md:col-span-1">
-            <ModelView model="human-lungs" className="!absolute inset-x-0 top-0 !h-[72%]" size={2.1} warm="#ff7a90" />
+        </div>
+        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-[1.5fr_1fr]">
+          <Bento title="Labs that are unsafe or impossible" text="Ride inside the lungs, pause a ripple tank, drop a feather in a vacuum. The experiment a school can never stock." light={{ x: '30%', y: '0%', c: 'rgba(176,108,255,0.55)' }}>
+            <ModelView model="human-lungs" className="!absolute inset-x-0 top-0 !h-[74%]" size={2.1} warm="#ff7a90" />
           </Bento>
           <Bento title="Every class, the same quality" text="A guided flow, a coach and a rubric in every lab, so a new teacher runs a lab as well as the department head." light={{ x: '50%', y: '0%', c: 'rgba(255,170,129,0.55)' }}>
-            <ModelView model="tesla-coil" className="!absolute inset-x-0 top-0 !h-[72%]" size={2} />
+            <ModelView model="tesla-coil" className="!absolute inset-x-0 top-0 !h-[74%]" size={2} />
           </Bento>
         </div>
       </div>
