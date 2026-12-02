@@ -1,7 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "xr-saas", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev"], "port": 3300 },
+    { "name": "vora-labs", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev"], "port": 3300 },
     { "name": "lab-client-for-snapshots", "runtimeExecutable": "pnpm", "runtimeArgs": ["--dir", "../XR/mmaxr-webxr-client", "dev", "--port", "5173"], "port": 5173 },
     { "name": "rewards-demo-for-snapshots", "runtimeExecutable": "pnpm", "runtimeArgs": ["--dir", "../XR/mmaxr-platform/services/rewards", "demo"], "port": 3009 }
   ]

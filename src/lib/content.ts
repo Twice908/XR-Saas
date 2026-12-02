@@ -1,4 +1,4 @@
-/** Everything the page says about MMAXR, in one place so the pitch can be edited without touching layout. */
+/** Everything the page says about VORA LABS, in one place so the pitch can be edited without touching layout. */
 
 export type Subject = 'Physics' | 'Chemistry' | 'Biology'
 

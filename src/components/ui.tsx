@@ -27,7 +27,7 @@ export function Arrow({ className = '' }: { className?: string }) {
 
 export function Logo() {
   return (
-    <a href={withBase('/')} className="flex items-center gap-2 text-white" aria-label="MMAXR home">
+    <a href={withBase('/')} className="flex items-center gap-2 text-white" aria-label="VORA LABS home">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
         <defs>
           <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
@@ -35,9 +35,9 @@ export function Logo() {
             <stop offset="1" stopColor="#d5d8f6" />
           </linearGradient>
         </defs>
-        <path d="M3 22V4l5 0 5 7 5-7h5v18h-5V12l-5 7-5-7v10z" fill="url(#lg)" />
+        <path d="M2 4h6l5 12 5-12h6L16 22h-6z" fill="url(#lg)" />
       </svg>
-      <span className="font-[family-name:var(--font-display)] text-[19px] font-semibold tracking-[-0.04em]">mmaxr</span>
+      <span className="font-[family-name:var(--font-display)] text-[19px] font-semibold tracking-[-0.02em] whitespace-nowrap">VORA LABS</span>
     </a>
   )
 }

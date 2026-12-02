@@ -32,7 +32,7 @@ export function Teaching() {
               re-imagined
             </>
           }
-          lede="Textbooks describe a concave mirror. MMAXR hands one to your student. Every lab is a place to stand in, with equipment to pick up and a result that can surprise them."
+          lede="Textbooks describe a concave mirror. VORA LABS hands one to your student. Every lab is a place to stand in, with equipment to pick up and a result that can surprise them."
         />
         <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-[1fr_1.5fr]">
           <Bento title="Hands on, in VR" text="Pick up a magnet, tilt a mirror, light a burner. Meta Quest headsets run every lab in full 3D, at the student's own scale." light={{ x: '50%', y: '0%', c: 'rgba(255,130,60,0.6)' }}>

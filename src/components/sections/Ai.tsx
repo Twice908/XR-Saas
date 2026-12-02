@@ -35,7 +35,7 @@ export function Ai() {
                 not a crutch
               </>
             }
-            lede="Students already have chatbots that do their homework. MMAXR's coach does the opposite: it makes them think harder, and it shows the teacher exactly how hard they thought."
+            lede="Students already have chatbots that do their homework. The VORA LABS coach does the opposite: it makes them think harder, and it shows the teacher exactly how hard they thought."
           />
           <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
             {RULES.map((r, i) => (

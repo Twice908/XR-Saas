@@ -313,7 +313,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.15 }}
         >
-          MMAXR puts Class 6+ physics, chemistry and biology into VR headsets and any web browser, and scores how every student thinks, not just what
+          VORA LABS puts Class 6+ physics, chemistry and biology into VR headsets and any web browser, and scores how every student thinks, not just what
           they answer.
         </motion.p>
         <motion.div className="mt-11 flex flex-wrap items-center gap-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.3 }}>

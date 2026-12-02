@@ -99,7 +99,7 @@ export function Audience() {
   return (
     <section className="bg-paper py-[120px] text-ink-2 sm:py-[160px]">
       <div className="mx-auto max-w-[1216px] px-5">
-        <Heading title="Made for how you teach" lede="Whether you run a school of two thousand or a tuition centre with five batches, MMAXR fits the timetable you already have." />
+        <Heading title="Made for how you teach" lede="Whether you run a school of two thousand or a tuition centre with five batches, VORA LABS fits the timetable you already have." />
         <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-2">
           {cards.map((c, i) => (
             <Reveal key={c.tag} delay={i * 0.08}>
@@ -253,7 +253,7 @@ export function Cta() {
             <h2 className="display gradient-title mx-auto mt-5 max-w-[880px] text-[56px] sm:text-[96px]">Bring the lab to your class</h2>
             <p className="mx-auto mt-6 max-w-[520px] text-[18px] text-haze/80">We set everything up, train your teachers and hand you a rubric report for every student. You decide after a month.</p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <a href="mailto:hello@mmaxr.in?subject=MMAXR%20pilot" className="glow-pill">
+              <a href="mailto:hello@voralabs.in?subject=VORA%20LABS%20pilot" className="glow-pill">
                 Book a pilot <Arrow />
               </a>
               <a href="https://mmaxr.pages.dev" className="ghost-pill !h-10">
@@ -284,7 +284,7 @@ export function Cta() {
         ))}
       </div>
       <div className="mx-auto flex max-w-[1216px] flex-wrap items-center justify-between gap-4 border-t border-white/[0.07] px-5 py-6 text-[12px] text-white/35">
-        <span>© {new Date().getFullYear()} MMAXR. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} VORA LABS. All rights reserved.</span>
         <span>Made for classrooms in India</span>
       </div>
     </footer>

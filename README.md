@@ -1,6 +1,6 @@
-# XR-Saas
+# VORA LABS — pitch site
 
-Pitch site for MMAXR, aimed at schools and tuition academies. Next.js 15 (static export), React Three Fiber,
+Pitch site for VORA LABS, aimed at schools and tuition academies. Next.js 15 (static export), React Three Fiber,
 Tailwind 4 and Motion. Every 3D block on the page is a drei `<View>` painted by one shared WebGL canvas.
 
 ```bash

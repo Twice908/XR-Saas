@@ -8,7 +8,7 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
 
 export const metadata: Metadata = {
-  title: 'MMAXR — The science lab in a headset and a browser',
+  title: 'VORA LABS — The science lab in a headset and a browser',
   description: 'Immersive AR/VR science labs for Class 6 and above, with a rubric engine that assesses how students think, not just what they answer.',
 }
 
