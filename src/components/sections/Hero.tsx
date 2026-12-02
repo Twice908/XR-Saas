@@ -67,7 +67,7 @@ export function Nav() {
         <div className="flex items-center gap-3">
           {/* the wrapper hides it on phones; .ghost-pill's own display would override a utility on the link */}
           <span className="hidden sm:inline-flex">
-            <a href="https://mmaxr.pages.dev" className="ghost-pill">
+            <a href="https://vora-labs.pages.dev" className="ghost-pill">
               Open the lab
             </a>
           </span>

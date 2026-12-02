@@ -235,7 +235,7 @@ export function Pricing() {
 const FOOTER_LINKS = [
   { head: 'Product', links: [['Labs', '/labs/'], ['Rubric engine', '/#rubric'], ['AI coach', '/#ai'], ['Points & rings', '/#points'], ['Pricing', '/#pricing']] },
   { head: 'For', links: [['Schools', '/#pricing'], ['Tuition academies', '/#pricing'], ['Teachers', '/#rubric'], ['Parents', '/#points']] },
-  { head: 'Try it', links: [['Open the lab', 'https://mmaxr.pages.dev'], ['Watch a lab', '/#video'], ['Book a pilot', '#contact']] },
+  { head: 'Try it', links: [['Open the lab', 'https://vora-labs.pages.dev'], ['Watch a lab', '/#video'], ['Book a pilot', '#contact']] },
 ]
 
 /** Closing call to action over a glowing horizon, then the site map. */
@@ -256,7 +256,7 @@ export function Cta() {
               <a href="mailto:hello@voralabs.in?subject=VORA%20LABS%20pilot" className="glow-pill">
                 Book a pilot <Arrow />
               </a>
-              <a href="https://mmaxr.pages.dev" className="ghost-pill !h-10">
+              <a href="https://vora-labs.pages.dev" className="ghost-pill !h-10">
                 Try a lab now
               </a>
             </div>
