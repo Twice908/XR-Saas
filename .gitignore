@@ -6,3 +6,5 @@ next-env.d.ts
 .DS_Store
 .env*
 presentation/old/
+# raw screen recordings; the edited video is public/video/lab-walkthrough.mp4
+src/assets/*.mov

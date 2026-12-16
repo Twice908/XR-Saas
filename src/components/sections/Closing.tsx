@@ -22,11 +22,11 @@ export function Video() {
               start to finish
             </>
           }
-          lede="A real lab run in the browser, followed by what the teacher sees."
+          lede="Ionic Bonding, run in the browser from start to finish: about three minutes, with sound."
         />
         <Reveal>
-          <div className="product-window mt-14 aspect-video overflow-hidden">
-            <video src={VIDEO_SRC} controls preload="metadata" playsInline className="h-full w-full bg-black object-contain" />
+          <div className="product-window mt-14 aspect-[1600/1006] overflow-hidden">
+            <video src={VIDEO_SRC} poster={withBase('/video/lab-poster.jpg')} controls preload="metadata" playsInline className="h-full w-full bg-black object-contain" />
           </div>
         </Reveal>
       </div>
