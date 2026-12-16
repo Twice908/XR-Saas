@@ -142,7 +142,7 @@ export const CURRICULUM: { subject: Subject; blurb: string; concepts: string[] }
  * Real screenshots in /public/snapshots. List a path here once the file is added; until then the page shows only
  * the 3D model in that spot.
  */
-export const SNAPSHOTS_READY = new Set<string>(['/snapshots/teacher-dashboard.png', '/snapshots/teacher-session.png', '/snapshots/school-admin.png'])
+export const SNAPSHOTS_READY = new Set<string>(['/snapshots/student-lab.png', '/snapshots/student-universe.png', '/snapshots/teacher-dashboard.png', '/snapshots/teacher-session.png', '/snapshots/school-admin.png'])
 
 /** Set to true once /public/video/lab-walkthrough.mp4 is added; the walkthrough section appears with it. */
 export const VIDEO_READY = false
