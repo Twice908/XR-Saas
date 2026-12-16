@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react'
 import { useState } from 'react'
-import { BANDS, DIMENSIONS, MASTERY, RARITY } from '@/lib/content'
+import { BANDS, DIMENSIONS, MASTERY } from '@/lib/content'
 import { ModelView } from '../three'
 import { Heading, Reveal } from '../ui'
 
@@ -44,7 +44,7 @@ function Radar({ scores }: { scores: number[] }) {
   )
 }
 
-/** The rubric engine, with a live example a student can be dragged through. */
+/** The rubric engine, with a live example a learner can be dragged through. */
 export function Rubric() {
   const [ratios, setRatios] = useState([0.95, 0.7, 0.66, 0.92, 0.4, 0.8])
   const scores = ratios.map(band)
@@ -130,7 +130,7 @@ export function Rubric() {
             ))}
           </div>
           <p className="mt-4 max-w-[760px] text-[13px] text-white/45">
-            Overall = points ÷ (3 × dimensions assessed). A student who stops early is scored against every dimension the lab assesses, so quitting on
+            Overall = points ÷ (3 × dimensions assessed). A learner who stops early is scored against every dimension the lab assesses, so quitting on
             the easy items never looks like a high score.
           </p>
         </Reveal>
@@ -168,7 +168,7 @@ export function Points() {
   return (
     <section id="points" className="bg-paper py-[120px] text-ink-2 sm:py-[160px]">
       <div className="mx-auto max-w-[1216px] px-5">
-        <Heading title="Points that mean something" lede="Rewards follow the rubric, not screen time. Students earn by thinking well, and teachers set the weekly goals." />
+        <Heading title="Points that mean something" lede="Rewards follow the rubric, not screen time. Learners earn by thinking well, and teachers set the weekly goals." />
         <div className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Reveal>
             <div className="bento h-full p-7" style={{ ['--lx' as string]: '50%', ['--ly' as string]: '0%', ['--lc' as string]: 'rgba(255,196,77,0.45)' }}>
@@ -187,7 +187,7 @@ export function Points() {
                 ))}
               </div>
               <p className="relative mt-8 text-[14px] leading-[1.5] text-white/55">
-                <b className="font-medium text-white">Five levels per lab.</b> Students replay a lab to beat their own best, not each other.
+                <b className="font-medium text-white">Five levels per lab.</b> Learners replay a lab to beat their own best, not each other.
               </p>
             </div>
           </Reveal>
@@ -220,22 +220,8 @@ export function Points() {
               <ModelView model="proc:ionic" className="!absolute inset-x-0 top-6 !h-[150px]" distance={3} />
               <div className="relative p-7 pt-[60px] sm:pt-[180px]">
                 <p className="mono-label text-white/50">Science card packs</p>
-                <div className="mt-4 space-y-2">
-                  {RARITY.map((r) => (
-                    <div key={r.name} className="flex items-center gap-3 text-[13px]">
-                      <span className="w-20" style={{ color: r.color }}>
-                        {r.name}
-                      </span>
-                      <span className="h-1.5 flex-1 rounded-full bg-white/10">
-                        <span className="block h-1.5 rounded-full" style={{ width: `${Math.max(r.odds, 3)}%`, background: r.color }} />
-                      </span>
-                      <span className="w-10 text-right text-white/60">{r.odds}%</span>
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-5 text-[13px] leading-[1.5] text-white/55">
-                  <b className="font-medium text-white">3 cards a pack</b> of real elements, formulas and organs. Score 90%+ for a guaranteed rare. Duplicates
-                  become shards for foil cards.
+                <p className="mt-4 text-[14px] leading-[1.5] text-white/55">
+                  <b className="font-medium text-white">Finishing a lab earns collectible cards</b> of real elements, formulas and organs.
                 </p>
               </div>
             </div>

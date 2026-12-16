@@ -1,10 +1,10 @@
 import { Ai } from '@/components/sections/Ai'
-import { Audience, Cta, Pricing, Video } from '@/components/sections/Closing'
+import { Audience, Cta, Video } from '@/components/sections/Closing'
 import { Hero, Nav } from '@/components/sections/Hero'
-import { Brain } from '@/components/sections/Brain'
-import { Together } from '@/components/sections/Together'
+import { Dashboard } from '@/components/sections/Together'
 import { Points, Rubric } from '@/components/sections/Rubric'
 import { Flow, Teaching } from '@/components/sections/Teaching'
+import { Problem, Solution, Teaches, What } from '@/components/sections/Pitch'
 import { Stage } from '@/components/three'
 
 export default function Home() {
@@ -12,16 +12,18 @@ export default function Home() {
     <main>
       <Nav />
       <Hero />
+      <What />
+      <Problem />
+      <Solution />
+      <Teaches />
       <Teaching />
-      <Together />
-      <Brain />
+      <Dashboard />
       <Flow />
       <Ai />
       <Rubric />
       <Points />
       <Video />
       <Audience />
-      <Pricing />
       <Cta />
       <Stage />
     </main>

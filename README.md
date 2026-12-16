@@ -16,11 +16,10 @@ GitHub Pages at https://twice908.github.io/XR-Saas/. The build sets `NEXT_PUBLIC
 models, snapshots and video go through `withBase()` in `src/lib/paths.ts` so they work under that sub-path.
 One-time setup: repository **Settings → Pages → Source: GitHub Actions**.
 
-- **Copy and prices:** `src/lib/content.ts` (labs, rubric, points, plans).
+- **Copy:** `src/lib/content.ts` (labs, rubric, points).
 - **3D models:** `public/models/*.glb`, optimised copies of `XR/mmaxr-assets/models` (meshopt + WebP textures).
-- **Lab snapshots:** drop PNGs in `public/snapshots/` and add their paths to `SNAPSHOTS_READY` in `content.ts`;
-  until then the hero window shows live mocks.
-- **Walkthrough video:** `public/video/optics-walkthrough.mp4` (+ `optics-poster.jpg`). Placeholder until added.
+- **Screenshots:** drop PNGs in `public/snapshots/` and add their paths to `SNAPSHOTS_READY` in `content.ts`.
+- **Walkthrough video:** add `public/video/lab-walkthrough.mp4` and set `VIDEO_READY` in `content.ts`.
 - **Fonts:** Inter (body), Geist (headings, free stand-in for the paid ES Build Neutral), Geist Mono (labels).
 
 ## License

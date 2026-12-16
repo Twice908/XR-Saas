@@ -5,7 +5,7 @@ import { Heading, Reveal } from '../ui'
 
 const RULES = [
   { title: 'It never gives the answer', text: 'Guardrails written in code, not in a prompt, block the coach from leaking an answer, a formula fill-in or a multiple-choice letter.' },
-  { title: 'It asks why', text: 'The coach answers a question with a better question, pointing the student back at what they just saw in the lab.' },
+  { title: 'It asks why', text: 'The coach answers a question with a better question, pointing the learner back at what they just saw in the lab.' },
   { title: 'It never grades', text: 'Scores come from a deterministic rubric engine with evidence links. No AI decides a mark, so every score can be checked by a teacher.' },
   { title: 'It notices copy-paste', text: 'Pasted text, tab switching and three-second answers are flagged as evidence, so effort shows up in the report.' },
 ]
@@ -35,7 +35,7 @@ export function Ai() {
                 not a crutch
               </>
             }
-            lede="Students already have chatbots that do their homework. The VORA LABS coach does the opposite: it makes them think harder, and it shows the teacher exactly how hard they thought."
+            lede="Learners already have chatbots that do their homework. The VORA LABS coach does the opposite: it makes them think harder, and it shows the teacher exactly how hard they thought."
           />
           <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-8 sm:grid-cols-2">
             {RULES.map((r, i) => (

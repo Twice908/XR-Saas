@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 
 export const metadata: Metadata = {
   title: 'VORA LABS — The science lab in a headset and a browser',
-  description: 'Immersive AR/VR science labs for Class 6 and above, with a rubric engine that assesses how students think, not just what they answer.',
+  description: 'Immersive AR/VR science labs for every learner, with a rubric engine that assesses how learners think, not just what they answer.',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -6,7 +6,7 @@ import { Stage } from '@/components/three'
 
 export const metadata: Metadata = {
   title: 'Labs — VORA LABS',
-  description: 'Every VORA LABS lab: Physics, Chemistry and Biology for Class 6 and above, in VR headsets and any web browser.',
+  description: 'Every VORA LABS lab: Physics, Chemistry and Biology for every learner, in VR headsets and any web browser.',
 }
 
 export default function LabsPage() {
@@ -20,7 +20,7 @@ export default function LabsPage() {
           <h1 className="display gradient-title mt-5 max-w-[860px] text-[52px] sm:text-[80px]">
             Every lab, ready
             <br />
-            for your class
+            to run
           </h1>
           <p className="mt-6 max-w-[540px] text-[18px] leading-[1.45] text-haze/80">
             Each lab is a complete lesson with its own narration, coach and rubric. Open any of them in a Meta Quest headset or a browser, today.
