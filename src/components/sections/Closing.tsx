@@ -107,7 +107,7 @@ export function Cta() {
             <h2 className="display gradient-title mx-auto mt-5 max-w-[880px] text-[56px] sm:text-[96px]">Bring the lab to your class</h2>
             <p className="mx-auto mt-6 max-w-[520px] text-[18px] text-haze/80">We set everything up, train your teachers and hand you a rubric report for every learner.</p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-              <a href="mailto:hello@voralabs.in?subject=VORA%20LABS%20pilot" className="glow-pill">
+              <a href="mailto:twicerajput@gmail.com.in?subject=VORA%20LABS%20pilot" className="glow-pill">
                 Book a pilot <Arrow />
               </a>
               <a href="https://vora-labs.pages.dev" className="ghost-pill !h-10">
